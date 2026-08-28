@@ -1211,7 +1211,7 @@ button {
 
 <audio
     id="birthdayMusic"
-    loop
+    loop preload="auto"
 >
 
     <source
@@ -1847,29 +1847,27 @@ function startExperience() {
 
     goToScreen(2);
 
-    musicButton.style.display =
-        "block";
+    musicButton.style.display = "block";
 
+    music.volume = 0.75;
 
     music.play()
-
         .then(() => {
 
             musicPlaying = true;
 
-            musicButton.innerText =
-                "🎵 Music ON";
+            musicButton.innerText = "🎵 Music ON";
 
         })
+        .catch((error) => {
 
-        .catch(() => {
+            console.log("Music could not start:", error);
 
-            musicButton.innerText =
-                "🎵 Tap for Music";
+            musicButton.innerText = "🎵 Tap for Music";
 
         });
-
 }
+
 
 
 /* =========================================================
